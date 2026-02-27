@@ -1,10 +1,17 @@
 <script setup>
 import { ref } from "vue";
 const year = ref("2025");
+const href = ref("https://scrimba.com");
+
+year.value = "2014";
 </script>
 
 <template>
-  <footer>Created by <span>Professor Pickle</span> &copy; 2025</footer>
+  <footer>
+    <!-- <a href="" yerine <a v-bind:href="" -->
+    Created by <a v-bind:href="href"><span>Professor Pickle</span></a> &copy;
+    {{ year }}
+  </footer>
 </template>
 
 <style scoped>
@@ -17,7 +24,11 @@ footer {
   padding-bottom: 20px;
 }
 
-footer span {
+span {
   font-family: cursive;
+}
+
+a {
+  color: white;
 }
 </style>

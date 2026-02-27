@@ -2,13 +2,19 @@
 import { ref } from "vue";
 const quote = ref("First, solve the problem. Then, write the code.");
 const author = ref("John Johnson");
+const href = ref("https://en.wikipedia.org/wiki/Undocumented_feature");
+
+quote.value = "It's a feature, not a bug.";
+author.value = "Unknown";
 </script>
 
 <template>
   <main>
     <section>
-      <p>First, solve the problem. Then, write the code.</p>
-      <span>John Johnson</span>
+      <p>{{ quote }}</p>
+      <a target="_blank" v-bind:href="href"
+        ><span>{{ author }}</span></a
+      >
     </section>
     <button>Another!</button>
   </main>
@@ -28,13 +34,10 @@ main {
 
 section {
   display: flex;
-  max-width: 90%;
-  border-radius: 0 15px 0 15px;
-  padding: 35px;
-  display: flex;
+  width: 100%;
   flex-direction: column;
-  align-items: center;
   gap: 10px;
+  margin-bottom: 25px;
 }
 
 p {
@@ -45,14 +48,15 @@ p {
 }
 
 p::before {
-  content: '""';
+  content: "“";
 }
 
 p::after {
-  content: '""';
+  content: "”";
 }
 
-span {
+span,
+a {
   align-self: end;
   color: #406473;
 }
